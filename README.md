@@ -1,0 +1,94 @@
+# Forma3D — Interactive 3D Drawing & Parametric Surface Studio
+
+[![CI](https://img.shields.io/badge/CI-GitHub%20Actions-2088FF?logo=github-actions&logoColor=white)](./.github/workflows/ci.yml)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.8-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![Three.js](https://img.shields.io/badge/Three.js-WebGL-000000?logo=threedotjs&logoColor=white)](https://threejs.org/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-emerald.svg)](./LICENSE)
+
+**Forma3D** is a browser-native 3D creative and scientific plotting studio built with **TypeScript**, **React**, and **Three.js**. Draw smooth 3D tube strokes across arbitrary spatial planes, sculpt stacked 3D voxels, stamp geometric primitives, plot explicit or parametric mathematical surfaces with a zero-`eval` expression engine, and export production-ready `.obj` / binary `.stl` meshes.
+
+> Live demo (after enabling GitHub Pages on `main`): `https://xml97.github.io/forma-3d/`
+
+---
+
+## Key Capabilities
+
+- **3D Spatial Brush**: Draw smooth Catmull-Rom 3D tube strokes with hemispherical endcaps on `XZ`, `XY`, `YZ`, or camera-aligned `View` planes with adjustable depth offset (`-4` to `+4`).
+- **Voxel Sculpting**: Grid-snapped voxel placement (`0.25u`, `0.5u`, `1.0u`) with face-normal stacking, continuous drag painting, and `Alt+Click` / Erase mode.
+- **3D Primitives**: Stamp `Cube`, `Sphere`, `Cylinder`, `Cone`, `Torus`, and `Icosahedron` primitives with customizable scale and PBR surface finishes (`Clay`, `Glossy`, `Metallic`, `Emissive`).
+- **Safe Math & Parametric Surface Plotter**:
+  - Custom recursive-descent expression parser (`src/math/expressionParser.ts`) with **zero `eval()`**, supporting implicit multiplication (`2x`, `2sin(pi/2)`), scientific functions (`sin`, `cos`, `atan2`, `hypot`, `clamp`, `exp`, `ln`), and polar variables (`r`, `theta`).
+  - Explicit heightfields $z = f(x, y)$ and full 3D parametric surfaces $(X(u,v), Y(u,v), Z(u,v))$ with curated presets (*Harmonic Ripple*, *Hyperbolic Saddle*, *Parametric Torus*, *Möbius Strip*, *Spiral Conch*) and scientific colormaps (`Viridis`, `Plasma`, `Ocean`, `Sunset`, `Monochrome`).
+- **Mirror Symmetry**: Real-time `X`, `Z`, and `XZ` 4-way radial/planar mirroring shared uniformly across brushes, voxels, primitives, and surface plots.
+- **Real 3D & Project Export**:
+  - **Wavefront `.OBJ`** with world-transformed vertices, normals, and negative-determinant winding correction for mirrored meshes.
+  - **Binary `.STL`** ready for Blender and 3D printing slicers.
+  - **High-resolution `.PNG`** viewport capture and versioned **`forma3d/v1` `.JSON`** scene save/import.
+- **Full Undo / Redo & Outliner**: Snapshot command history (`Ctrl+Z` / `Ctrl+Y`), object visibility toggles, live mesh/triangle/vertex stats, and camera presets (`Iso`, `Top`, `Front`, `Side`).
+
+---
+
+## Controls & Shortcuts
+
+| Input / Shortcut | Action |
+|---|---|
+| `Left Drag` | Draw stroke / Paint voxel / Place shape |
+| `Right Drag` or `Space + Drag` | Orbit 3D camera |
+| `Middle Drag` | Pan camera |
+| `Scroll Wheel` | Zoom in / out |
+| `Alt + Click` (Voxel mode) | Erase voxel cell (with active symmetry) |
+| `1` / `2` / `3` / `4` | Switch between Brush / Voxel / Shapes / Math Plot |
+| `O` | Toggle Orbit camera lock |
+| `Ctrl+Z` / `Ctrl+Y` | Undo / Redo |
+
+---
+
+## Architecture
+
+```text
+src/
+├── core/
+│   ├── demoScene.ts          # Initial 3D composition (surface + symmetry ribbon + orbital core)
+│   └── history.ts            # Immutable bounded undo/redo stack
+├── export/
+│   └── exporters.ts          # World-space Wavefront OBJ, Binary STL, JSON schema & mesh stats
+├── geometry/
+│   ├── materials.ts          # PBR material finish factory
+│   ├── parametricSurface.ts  # Heightfield & parametric mesh builder + presets
+│   ├── primitives.ts         # Geometric primitive builders
+│   ├── sceneReconciler.ts    # Declarative SceneItem -> Three.js Object3D builder & disposer
+│   ├── strokeBuilder.ts      # Centripetal Catmull-Rom tube & endcap builder
+│   └── symmetry.ts           # Shared planar/quad mirror deduplication
+├── math/
+│   ├── colormaps.ts          # Viridis, Plasma, Ocean, Sunset, Monochrome LUTs
+│   └── expressionParser.ts   # Recursive-descent tokenizer, AST & safe evaluator
+└── components/
+    ├── Viewport3D.tsx        # WebGLRenderer, 3-point lighting, raycasting & live preview
+    ├── TopBar.tsx            # Tool tabs, symmetry, undo/redo, import/export
+    ├── InspectorPanel.tsx    # Brush, voxel, shape & math formula controls
+    ├── OutlinerPanel.tsx     # Scene object list & triangle telemetry
+    └── CameraHud.tsx         # Camera presets & viewport helpers
+```
+
+---
+
+## Local Development
+
+```bash
+npm install
+npm run dev
+```
+
+### Run Tests & Build Verification
+
+```bash
+npm run typecheck
+npm test
+npm run build
+```
+
+---
+
+## License
+
+Released under the [MIT License](./LICENSE).
