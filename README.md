@@ -11,6 +11,24 @@
 
 ---
 
+## 中文介绍
+
+**Forma3D** 是一个在浏览器中运行的 3D 创意与科学绘图工作室，基于 **TypeScript**、**React** 与 **Three.js** 构建。你可以在任意空间平面上绘制平滑的 3D 管状笔画、堆叠雕刻体素、放置几何基本体，用零 `eval` 的表达式引擎绘制显函数与参数曲面，并导出可直接用于生产的 `.obj` / 二进制 `.stl` 网格。
+
+主要功能：
+
+- **3D 空间画笔**：在 `XZ`、`XY`、`YZ` 或与相机对齐的平面上绘制带半球端帽的平滑笔画
+- **体素雕刻**：网格吸附的体素放置与堆叠，支持拖拽连续绘制
+- **3D 基本体**：立方体、球体、圆柱、圆锥、圆环、二十面体，可调比例与 PBR 表面
+- **数学与参数曲面绘图**：安全的表达式解析器，支持隐式乘法与科学函数；显函数曲面与参数曲面，内置多种预设与配色
+- **镜像对称**：X、Z 及四向径向/平面镜像，实时作用于画笔、体素、基本体与曲面
+- **导出**：Wavefront `.OBJ`、二进制 `.STL`、高清 `.PNG` 截图与场景 `.JSON` 存档
+
+> **在线演示：[https://xml97.github.io/forma-3d/](https://xml97.github.io/forma-3d/)**
+
+---
+
+
 ## Key Capabilities
 
 - **3D Spatial Brush**: Draw smooth Catmull-Rom 3D tube strokes with hemispherical endcaps on `XZ`, `XY`, `YZ`, or camera-aligned `View` planes with adjustable depth offset (`-4` to `+4`).
