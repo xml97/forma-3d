@@ -7,7 +7,7 @@
 
 **Forma3D** is a browser-native 3D creative and scientific plotting studio built with **TypeScript**, **React**, and **Three.js**. Draw smooth 3D tube strokes across arbitrary spatial planes, sculpt stacked 3D voxels, stamp geometric primitives, plot explicit or parametric mathematical surfaces with a zero-`eval` expression engine, and export production-ready `.obj` / binary `.stl` meshes.
 
-> Live demo (after enabling GitHub Pages on `main`): `https://xml97.github.io/forma-3d/`
+> **Live demo: [https://xml97.github.io/forma-3d/](https://xml97.github.io/forma-3d/)**
 
 ---
 
